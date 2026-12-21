@@ -2,10 +2,6 @@ name: Run SonarCloud coverage scan
 
 on:
   workflow_call:
-    secrets:
-      SONAR_TOKEN:
-        description: "SonarCloud token used for authentication"
-        required: true
 
 permissions:
   id-token: write
@@ -62,11 +58,14 @@ jobs:
         run: |
           mkdir -p ./.sonar/coverage
           dotnet tool update dotnet-coverage --tool-path ./.sonar/coverage
+      - name: SonarCloud Auth
+        if: github.actor != 'dependabot[bot]'
+        id: sonar-auth
+        uses: SonarSource/sonarqube-auth-action@v1.2
       - name: Build and analyze
         if: github.actor != 'dependabot[bot]'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: |
           ./.sonar/scanner/dotnet-sonarscanner begin /k:"DEFRA_cdp-dotnet-backend-template" /o:"defra" /d:sonar.token="$SONAR_TOKEN" /d:sonar.host.url="https://sonarcloud.io" /d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml
           dotnet build --no-incremental

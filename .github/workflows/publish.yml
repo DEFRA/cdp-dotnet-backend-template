@@ -39,7 +39,6 @@ jobs:
   ## SonarCloud
   ## Uncomment to enable SonarCloud scan
   ## Requires project to be set up in SonarCloud
-  ## and the SonarCloud token to be set in the repository secrets
   # sonarcloud-scan:
   #   name: CDP SonarCloud Scan
   #   permissions:
@@ -49,5 +48,3 @@ jobs:
   #     packages: read
   #   uses: ./.github/workflows/sonarcloud.yml
   #   needs: build
-  #   secrets:
-  #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
